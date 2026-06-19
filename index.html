@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png" />
+    <link rel="stylesheet" href="style.css" />
+    <title>FX Checker</title>
+  </head>
+  <body>
+
+    <header class="header">
+      <div class="logo">
+        <img src="./assets/images/logo.svg" alt="FX Checker" />
+      </div>
+      <div class="header-info">
+        <span id="currencyCount">55</span> CURRENCIES · EOD · ECB DATA
+      </div>
+    </header>
+
+    <div class="ticker-wrapper">
+      <div class="ticker-label">
+        <span class="live-dot"></span> LIVE MARKETS
+      </div>
+      <div class="ticker-track">
+        <div class="ticker-content" id="tickerContent">
+        </div>
+      </div>
+    </div>
+
+    
+    <main class="main">
+
+      <section class="converter">
+        <h2>CHECK THE RATE</h2>
+        <div class="converter-box">
+
+          <div class="currency-box send-box">
+            <p class="box-label">SEND</p>
+            <div class="box-input-row">
+              <input type="number" id="sendAmount" value="1000" />
+              <button class="currency-btn" id="sendCurrencyBtn">
+                <img id="sendFlag" src="./assets/images/flags/us.webp" alt="USD" />
+                <span id="sendCode">USD</span>
+                <img src="./assets/images/icon-chevron-down.svg" alt="chevron" />
+              </button>
+            </div>
+          </div>
+
+         <button class="swap-btn" id="swapBtn">
+            <img src="./assets/images/icon-exchange.svg" alt="swap" />
+          </button>
+
+          <div class="currency-box receive-box">
+            <p class="box-label">RECEIVE</p>
+            <div class="box-input-row">
+              <p class="receive-amount" id="receiveAmount">853.02</p>
+              <button class="currency-btn" id="receiveCurrencyBtn">
+                <img id="receiveFlag" src="./assets/images/flags/eu.webp" alt="EUR" />
+                <span id="receiveCode">EUR</span>
+                <img src="./assets/images/icon-chevron-down.svg" alt="chevron" />
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="converter-footer">
+          <p id="rateText">1 USD = 0.8530 EUR</p>
+          <div class="action-btns">
+            <button class="favorite-btn" id="favoriteBtn">
+              <img src="./assets/images/icon-star.svg" alt="star" />
+              <span id="favoriteBtnText">FAVORITE</span>
+            </button>
+            <button class="log-btn" id="logBtn">LOG CONVERSION</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="history">HISTORY</button>
+        <button class="tab" data-tab="compare">COMPARE</button>
+        <button class="tab" data-tab="favorites">
+          FAVORITES <span class="badge" id="favoritesBadge">0</span>
+        </button>
+        <button class="tab" data-tab="log">
+          LOG <span class="badge" id="logBadge">0</span>
+        </button>
+      </div>
+
+      <div class="tab-panels">
+
+        <div class="tab-panel active" id="panel-history">
+          <div class="rate-stats">
+            <div class="stat">
+              <p class="stat-label">OPEN</p>
+              <p class="stat-value" id="openRate">--</p>
+            </div>
+            <div class="stat">
+              <p class="stat-label">LAST</p>
+              <p class="stat-value" id="lastRate">--</p>
+            </div>
+            <div class="stat">
+              <p class="stat-label">CHANGE</p>
+              <p class="stat-value" id="changeRate">--</p>
+            </div>
+            <div class="stat">
+              <p class="stat-label">% CHANGE</p>
+              <p class="stat-value" id="percentChange">--</p>
+            </div>
+          </div>
+
+          <div class="chart-range">
+            <button class="range-btn" data-range="1d">1D</button>
+            <button class="range-btn" data-range="1w">1W</button>
+            <button class="range-btn active" data-range="1m">1M</button>
+            <button class="range-btn" data-range="3m">3M</button>
+            <button class="range-btn" data-range="1y">1Y</button>
+            <button class="range-btn" data-range="5y">5Y</button>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="rateChart"></canvas>
+          </div>
+        </div>
+        
+        <div class="tab-panel" id="panel-compare">
+          <p class="panel-title">MULTI-CURRENCY</p>
+          <div id="compareList"></div>
+        </div>
+
+        <div class="tab-panel" id="panel-favorites">
+          <p class="panel-title">PINNED PAIRS</p>
+          <div id="favoritesList"></div>
+        </div>
+
+        <div class="tab-panel" id="panel-log">
+          <div class="log-header">
+            <p class="panel-title">CONVERSION LOG</p>
+            <button id="clearLogBtn">CLEAR ALL</button>
+          </div>
+          <div id="logList"></div>
+        </div>
+
+      </div>
+
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="apps.js"></script>
+  </body>
+</html>
